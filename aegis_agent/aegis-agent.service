@@ -1,0 +1,19 @@
+[Unit]
+Description=AegisNode Edge Telemetry Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/aegis_agent
+Environment=AEGIS_AGENT_CONFIG=/etc/aegis/agent.json
+Environment=AEGIS_AGENT_LOG_DIR=/var/log/aegisnode
+Environment=AEGIS_RUNNING_AS_SERVICE=1
+ExecStart=/opt/aegis_agent/venv/bin/python -m agent.main
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

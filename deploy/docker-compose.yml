@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aegisnode
+      POSTGRES_USER: aegis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in environment or .env}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis -d aegisnode"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  aegis-server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AEGIS_ENV: production
+      AEGIS_LOG_FORMAT: json
+      AEGIS_DEV_SEED: "false"
+      AEGIS_DATABASE_URL: postgresql+psycopg2://aegis:${POSTGRES_PASSWORD}@postgres:5432/aegisnode
+      AEGIS_SECRET_KEY: ${AEGIS_SECRET_KEY:?Set >=32-char random AEGIS_SECRET_KEY}
+      AEGIS_ENROLL_KEY: ${AEGIS_ENROLL_KEY:?Set >=16-char random AEGIS_ENROLL_KEY}
+      AEGIS_ADMIN_USER: ${AEGIS_ADMIN_USER:-admin}
+      AEGIS_ADMIN_PASSWORD: ${AEGIS_ADMIN_PASSWORD:?Set AEGIS_ADMIN_PASSWORD}
+      AEGIS_DB_POOL_SIZE: ${AEGIS_DB_POOL_SIZE:-10}
+      AEGIS_DB_MAX_OVERFLOW: ${AEGIS_DB_MAX_OVERFLOW:-20}
+      AEGIS_DB_POOL_TIMEOUT: ${AEGIS_DB_POOL_TIMEOUT:-30}
+      AEGIS_DB_POOL_RECYCLE: ${AEGIS_DB_POOL_RECYCLE:-1800}
+      AEGIS_RETENTION_DAYS: ${AEGIS_RETENTION_DAYS:-30}
+    volumes:
+      - model_data:/app/model
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  pg_data:
+  model_data:

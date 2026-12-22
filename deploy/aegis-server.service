@@ -1,0 +1,20 @@
+[Unit]
+Description=AegisNode Central Server
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aegis
+Group=aegis
+WorkingDirectory=/opt/aegis_node/aegis_server
+EnvironmentFile=/etc/aegis/server.env
+# Single worker is mandatory while rolling windows, rate limits, WS tickets, and Hub are in-process.
+ExecStart=/opt/aegis_node/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

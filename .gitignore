@@ -1,0 +1,37 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Secrets and local runtime configs
+.secret_key
+.env
+.env.local
+aegis_agent/agent.json
+**/agent.json
+
+# SQLite databases and runtime logs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.log
+aegis_server/logs/
+aegis_agent/logs/
+
+# Packaging and IDE
+build/
+dist/
+*.egg-info/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

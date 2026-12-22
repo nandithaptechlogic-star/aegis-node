@@ -1,0 +1,2 @@
+-r aegis_server/requirements.txt
+-r aegis_agent/requirements.txt

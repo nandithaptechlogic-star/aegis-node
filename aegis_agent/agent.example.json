@@ -1,0 +1,8 @@
+{
+  "server_url": "http://127.0.0.1:8000",
+  "enroll_key": "replace-with-AEGIS_ENROLL_KEY",
+  "node_id": "",
+  "api_key": "",
+  "sample_interval": 4.0,
+  "buffer_path": "telemetry_buffer.db"
+}
